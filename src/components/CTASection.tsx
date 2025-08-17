@@ -1,12 +1,13 @@
+import { Star } from 'lucide-react';
 import React from 'react';
 
 const CTASection: React.FC = () => {
   return (
-    <section className="bg-blue-600 py-16 px-4">
+    <section className="bg-[#1B46D6] py-16 px-4">
       <div className="container mx-auto text-center">
         {/* Star Icon */}
-        <div className="mb-8">
-          
+        <div className="mb-8 flex justify-center">
+          <Star width={40} height={40} color='white' />
         </div>
 
         {/* Main Heading */}
@@ -22,7 +23,7 @@ const CTASection: React.FC = () => {
         </p>
 
         {/* CTA Button */}
-        <button className="bg-white text-blue-600 px-8 py-3 rounded-md font-semibold text-base hover:bg-gray-50 transition-colors duration-200 shadow-lg ">
+        <button className="bg-white text-[#1B46D6] px-8 py-3 rounded-md font-semibold text-base hover:bg-gray-50 transition-colors duration-200 shadow-lg ">
           GET IN TOUCH
         </button>
       </div>

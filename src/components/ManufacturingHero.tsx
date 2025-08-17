@@ -14,9 +14,9 @@ interface ServiceItemProps {
 }
 
 const ServiceItem: React.FC<ServiceItemProps> = ({ number, title, icon }) => (
-  <div className="service-item flex items-center space-x-4 py-3">
+  <div className="service-item flex items-center space-x-4 py-1 border-t-1 border-gray-300">
     <div className="flex items-center space-x-3">
-      <span className="text-sm font-medium text-gray-600">{number}</span>
+      <span className="text-sm font-medium text-gray-900">{number}</span>
       <span className="text-base font-medium text-gray-900">{title}</span>
     </div>
     <div className="ml-auto text-xl">{icon}</div>
@@ -32,13 +32,15 @@ const ManufacturingHero: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 overflow-hidden">
+    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle,_#d1d5db_1px,_transparent_1px)] [background-size:24px_24px]">
       <div className="container mx-auto px-4 py-8 lg:py-16">
         <div className="flex flex-col lg:flex-row justify-between items-stretch lg:gap-10 gap-10">
           <div className="space-y-8">
             <div>
-              <button className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors">
+              <button className="relative bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors">
                 About
+                <span className="absolute top-1/2 left-1 w-1 h-1 rounded-full bg-white -translate-y-1/2"></span>
+                <span className="absolute top-1/2 right-1 w-1 h-1 rounded-full bg-white -translate-y-1/2"></span>
               </button>
             </div>
 
@@ -49,7 +51,7 @@ const ManufacturingHero: React.FC = () => {
                 Manufacturing with
                 <br />
                 Speed and{" "}
-                <span className="italic font-light text-gray-600">
+                <span className="italic font-medium bg-gradient-to-r from-gray-500 via-gray-500 to-gray-300 bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
                   Precision
                 </span>
               </h1>
@@ -67,7 +69,18 @@ const ManufacturingHero: React.FC = () => {
             </div>
 
             <div className="relative">
-              <div className="relative w-full aspect-[10/3] bg-gradient-to-br from-blue-100 to-gray-200 rounded-lg overflow-hidden"></div>
+              <div className="relative w-full aspect-[10/3] bg-gradient-to-br from-blue-100 to-gray-200 rounded-lg overflow-hidden">
+                <img
+                  src="../cnc_image.webp"
+                  alt="components"
+                  className="w-full h-auto"
+                />
+
+                <span className="absolute top-1 left-1 w-1 h-1 rounded-full bg-white"></span>
+                <span className="absolute top-1 right-1 w-1 h-1 rounded-full bg-white"></span>
+                <span className="absolute bottom-1 left-1 w-1 h-1 rounded-full bg-white"></span>
+                <span className="absolute bottom-1 right-1 w-1 h-1 rounded-full bg-white"></span>
+              </div>
             </div>
           </div>
 
@@ -75,7 +88,7 @@ const ManufacturingHero: React.FC = () => {
             <div>
               <div className="mb-6">
                 <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 bg-[#1B46D6] rounded-lg flex items-center justify-center">
                     <span className="text-white text-xl font-bold">AS</span>
                   </div>
                   <div>
