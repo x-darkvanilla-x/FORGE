@@ -24,6 +24,51 @@ const ServiceItem: React.FC<ServiceItemProps> = ({ number, title, icon }) => (
 );
 
 const ManufacturingHero: React.FC = () => {
+
+  const titleRef = useRef<HTMLDivElement>(null)
+  const servicesRef = useRef<HTMLDivElement>(null)
+
+useEffect(() => {
+  if (titleRef.current) {
+    gsap.fromTo(
+      titleRef.current,
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: titleRef.current, // element to watch
+          start: "top 80%",          // when top of element is 80% from top of viewport
+          toggleActions: "play none none reverse", 
+          // play when in view, reverse when scrolled back
+        }
+      }
+    )
+  }
+
+   if (servicesRef.current) {
+    gsap.fromTo(
+      servicesRef.current.children, // 👈 all child ServiceItems
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: servicesRef.current,
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      }
+    )
+  }
+}, [])
+
+  
   const services = [
     { number: "01.", title: "Custom Brackets", icon: "🔧" },
     { number: "02.", title: "Steel Adapters", icon: "⚙️" },
@@ -44,7 +89,7 @@ const ManufacturingHero: React.FC = () => {
               </button>
             </div>
 
-            <div>
+            <div ref={titleRef}>
               <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight">
                 Revolutionizing
                 <br />
@@ -57,7 +102,7 @@ const ManufacturingHero: React.FC = () => {
               </h1>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2" ref={servicesRef}>
               {services.map((service, index) => (
                 <ServiceItem
                   key={index}

@@ -1,6 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Register ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
 
 interface DetailCardProps {
   title: string;
@@ -146,6 +151,30 @@ const DetailCard: React.FC<DetailCardProps> = ({
 };
 
 const PopularDetailsSection: React.FC = () => {
+
+  const titleRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+  if (titleRef.current) {
+    gsap.fromTo(
+      titleRef.current,
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: titleRef.current, // element to watch
+          start: "top 80%",          // when top of element is 80% from top of viewport
+          toggleActions: "play none none reverse", 
+          // play when in view, reverse when scrolled back
+        }
+      }
+    )
+  }
+}, [])
+
   const handleCardClick = (title: string) => {
     console.log(`Clicked on ${title}`);
   };
@@ -188,7 +217,7 @@ const PopularDetailsSection: React.FC = () => {
             <span className="absolute top-1/2 right-1 w-1 h-1 rounded-full bg-white -translate-y-1/2"></span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight" ref={titleRef}>
             The Most Popular
             <br />
             <span className="italic font-medium bg-gradient-to-r from-gray-500 via-gray-500 to-gray-300 bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
